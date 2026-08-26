@@ -1,6 +1,6 @@
 import { Body, Controller, Post } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
-import { CreateUserUseCase } from './useCases/create.users.useCase';
+import { CreateUserUseCase } from './useCases/users-create.useCase';
 
 @Controller('users')
 export class UsersController {

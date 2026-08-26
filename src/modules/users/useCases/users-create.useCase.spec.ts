@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { CreateUserUseCase } from './create.users.useCase';
+import { CreateUserUseCase } from './users-create.useCase';
 
 describe('CreateUserUseCase', () => {
   let service: CreateUserUseCase;
