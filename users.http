@@ -3,6 +3,6 @@ POST http://localhost:3000/users
 Content-Type: application/json
 
 {
-    "email": "dshksdhdjk@shemail.com",
+    "email": "teste@shemail.com",
     "password": "123456"
 }
