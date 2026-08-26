@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from '../dto/create-user.dto';
 import { UserRepository } from '../repositories/users.repository';
-import { User } from 'generated/prisma/client';
+import { CreateUserResponseDto } from '../dto/create-user-response.dto';
 import { UsersAlreadyExistException } from '../exceptions/users-already-exists.exception';
 @Injectable()
 export class CreateUserUseCase {
   constructor(private readonly userRepository: UserRepository) {}
 
-  async execute(createUserDto: CreateUserDto): Promise<User> {
+  async execute(createUserDto: CreateUserDto): Promise<CreateUserResponseDto> {
     const email: string = createUserDto.email;
     const userExists = await this.userRepository.findByEmail(email);
 

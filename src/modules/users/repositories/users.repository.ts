@@ -3,27 +3,38 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateUserDto } from '../dto/create-user.dto';
 import { UserRole } from 'generated/prisma/enums';
 import { User } from 'generated/prisma/client';
+import * as bcrypt from 'bcrypt';
+import { CreateUserResponseDto } from '../dto/create-user-response.dto';
 @Injectable()
 export class UserRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(data: CreateUserDto, role: UserRole = 'STUDENT'): Promise<User> {
-    return this.prisma.user.create({
+  async create(
+    data: CreateUserDto,
+    role: UserRole = 'STUDENT',
+  ): Promise<CreateUserResponseDto> {
+    const { password } = data;
+    const passwordHash = bcrypt.hashSync(password, 10);
+    const response = await this.prisma.user.create({
       data: {
         email: data.email,
-        password: data.password,
+        password: passwordHash,
         role,
       },
     });
+
+    return {
+      email: response.email,
+    };
   }
 
   async findByEmail(email: string): Promise<User | null> {
-    const result = await this.prisma.user.findUnique({
+    const response = await this.prisma.user.findUnique({
       where: {
         email,
       },
     });
 
-    return result;
+    return response;
   }
 }
