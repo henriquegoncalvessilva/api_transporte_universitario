@@ -5,6 +5,7 @@ import { UserRole } from 'generated/prisma/enums';
 import { User } from 'generated/prisma/client';
 import * as bcrypt from 'bcrypt';
 import { CreateUserResponseDto } from '../dto/create-user-response.dto';
+import { UsersFindResponseDto } from '../dto/users-find-response.dto';
 @Injectable()
 export class UserRepository {
   constructor(private readonly prisma: PrismaService) {}
@@ -26,6 +27,21 @@ export class UserRepository {
     return {
       email: response.email,
     };
+  }
+
+  async findAll(): Promise<UsersFindResponseDto[]> {
+    const response = await this.prisma.user.findMany();
+    return response;
+  }
+
+  async findById(id: string): Promise<UsersFindResponseDto | null> {
+    const response = await this.prisma.user.findUnique({
+      where: {
+        id,
+      },
+    });
+
+    return response;
   }
 
   async findByEmail(email: string): Promise<User | null> {
