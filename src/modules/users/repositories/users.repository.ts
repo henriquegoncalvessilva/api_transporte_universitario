@@ -14,18 +14,24 @@ export class UserRepository {
     data: CreateUserDto,
     role: UserRole = 'STUDENT',
   ): Promise<CreateUserResponseDto> {
-    const { password } = data;
+    const { student, password } = data;
     const passwordHash = bcrypt.hashSync(password, 10);
     const response = await this.prisma.user.create({
       data: {
         email: data.email,
         password: passwordHash,
         role,
+        student: student
+          ? {
+              create: student,
+            }
+          : undefined,
       },
     });
 
     return {
       email: response.email,
+      student: student,
     };
   }
 
@@ -39,6 +45,9 @@ export class UserRepository {
       where: {
         id,
       },
+      include: {
+        student: true,
+      },
     });
 
     return response;
@@ -48,6 +57,9 @@ export class UserRepository {
     const response = await this.prisma.user.findUnique({
       where: {
         email,
+      },
+      include: {
+        student: true,
       },
     });
 
