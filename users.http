@@ -3,13 +3,25 @@ POST http://localhost:3000/users
 Content-Type: application/json
 
 {
-    "email": "teste@shemail.com",
-    "password": "123456"
+    "email": "testse@shemail.com",
+    "password": "123456",
+    "student": {
+       "name": "Test Student",
+       "institution": "Test Institution",
+       "course": "Computer Science",
+       "phoneNumber": "123-456-7890",       
+       "address": "123 Main St, Anytown, USA",
+       "cpf": "123.456.789-00",
+       "rg": "12.345.678-9",
+       "educationLevel": "Undergraduate"      
+
+    }
 }
 ###
 
 # Get all users
 GET http://localhost:3000/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMzc4YmI0My1jYzk0LTQ2ZTYtOTc3MC0zODFiMjc3ZjU4ZWUiLCJyb2xlIjoiU1RVREVOVCIsImlhdCI6MTc4ODAyMjgzNywiZXhwIjoxNzg4MTA5MjM3fQ.MMe1YhSlm8lwHDvCfGoPtsSoGQdPHjclKEZcpUI0gqs
 
 ###
 

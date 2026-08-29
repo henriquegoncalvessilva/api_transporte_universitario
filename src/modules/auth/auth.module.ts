@@ -15,6 +15,6 @@ import { PrismaService } from 'src/prisma/prisma.service';
   ],
   controllers: [AuthController],
   providers: [PrismaService, AuthService],
-  exports: [AuthService],
+  exports: [AuthService, JwtModule],
 })
 export class AuthModule {}

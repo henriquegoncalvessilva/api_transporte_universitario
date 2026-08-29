@@ -1,5 +1,5 @@
 export enum UserRoles {
-  ADMIN = 'ADMIN_SYS_MASTER',
+  ADMIN = 'ADMIN',
   STUDENT = 'STUDENT',
   VALIDATOR = 'VALIDATOR',
 }

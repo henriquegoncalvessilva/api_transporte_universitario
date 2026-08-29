@@ -6,8 +6,11 @@ import { CreateUserUseCase } from './useCases/users-create.useCase';
 import { UsersFindAllUseCase } from './useCases/users-findAll.useCase';
 import { UsersFindByIdUseCase } from './useCases/users-findById.useCase';
 import { UsersFindByEmailUseCase } from './useCases/users-findByEmail.useCase';
+import { AuthModule } from '../auth/auth.module';
+import { PrismaModule } from 'src/prisma/prisma.module';
 
 @Module({
+  imports: [PrismaModule, AuthModule],
   controllers: [UsersController],
   providers: [
     PrismaService,

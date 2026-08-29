@@ -3,7 +3,7 @@
     "module": "commonjs",
     "moduleResolution": "node",
     "target": "ES2023",
-
+    "types": ["node", "jest", "multer"],
     "strict": true,
 
     "esModuleInterop": true,
