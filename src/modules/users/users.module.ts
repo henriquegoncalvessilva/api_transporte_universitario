@@ -13,7 +13,6 @@ import { PrismaModule } from 'src/prisma/prisma.module';
   imports: [PrismaModule, AuthModule],
   controllers: [UsersController],
   providers: [
-    PrismaService,
     UserRepository,
     CreateUserUseCase,
     UsersFindAllUseCase,

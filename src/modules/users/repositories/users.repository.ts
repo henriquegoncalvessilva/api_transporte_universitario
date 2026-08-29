@@ -25,16 +25,11 @@ export class UserRepository {
           create: data.student,
         },
       },
-
-      include: {
-        student: true,
-      },
     });
 
-    return {
-      email: response.email,
-      student: response.student,
-    };
+    const { password, ...user } = response;
+
+    return user;
   }
 
   async findAll(): Promise<UsersFindResponseDto[]> {

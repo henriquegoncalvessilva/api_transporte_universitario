@@ -9,11 +9,9 @@ import { AuthModule } from './modules/auth/auth.module';
 @Module({
   imports: [
     UsersModule,
-    PrismaModule,
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
