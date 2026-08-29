@@ -1,6 +1,10 @@
-import { Optional } from '@nestjs/common';
-import { IsEmail, IsString, IsNotEmpty, MinLength } from 'class-validator';
-import { Student } from 'generated/prisma/browser';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  MinLength,
+} from 'class-validator';
 
 export class CreateUserDto {
   @IsEmail()
@@ -11,6 +15,39 @@ export class CreateUserDto {
   @MinLength(6)
   password!: string;
 
-  @Optional()
-  student!: Student | null;
+  @IsString()
+  @IsNotEmpty()
+  name!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  institution!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  course!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  educationLevel!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  phoneNumber!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  cpf!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  rg!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  address!: string;
+
+  @IsOptional()
+  @IsString()
+  enrollmentProof?: string;
 }

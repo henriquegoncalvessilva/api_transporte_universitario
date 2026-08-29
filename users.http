@@ -5,7 +5,7 @@ Content-Type: application/json
 {
     "email": "testse@shemail.com",
     "password": "123456",
-    "student": {
+    
        "name": "Test Student",
        "institution": "Test Institution",
        "course": "Computer Science",
@@ -15,7 +15,7 @@ Content-Type: application/json
        "rg": "12.345.678-9",
        "educationLevel": "Undergraduate"      
 
-    }
+    
 }
 ###
 
