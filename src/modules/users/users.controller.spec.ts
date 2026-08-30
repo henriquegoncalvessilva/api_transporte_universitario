@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { UsersController } from './users.controller';
+import { UsersController } from './controllers/users-creater.controller';
 import { CreateUserUseCase } from './useCases/users-create.useCase';
 
 describe('UsersController', () => {

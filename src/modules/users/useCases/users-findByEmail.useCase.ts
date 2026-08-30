@@ -1,9 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { UsersFindResponseDto } from '../dto/users-find-response.dto';
-import { UserRepository } from '../repositories/users.repository';
+import { FindByEmailUserRepository } from '../repositories/users-findByEmail.repository';
 @Injectable()
 export class UsersFindByEmailUseCase {
-  constructor(private readonly userRepository: UserRepository) {}
+  constructor(private readonly userRepository: FindByEmailUserRepository) {}
 
   async execute(email: string): Promise<UsersFindResponseDto> {
     const response = await this.userRepository.findByEmail(email);

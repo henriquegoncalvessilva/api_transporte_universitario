@@ -20,17 +20,17 @@ Content-Type: application/json
 ###
 
 # Get all users
-GET http://localhost:3000/users
+GET http://localhost:3000/users/all
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmMzc4YmI0My1jYzk0LTQ2ZTYtOTc3MC0zODFiMjc3ZjU4ZWUiLCJyb2xlIjoiU1RVREVOVCIsImlhdCI6MTc4ODAyMjgzNywiZXhwIjoxNzg4MTA5MjM3fQ.MMe1YhSlm8lwHDvCfGoPtsSoGQdPHjclKEZcpUI0gqs
 
 ###
 
 # Get a user by ID
-GET http://localhost:3000/users/04993a66-f15f-418f-b52c-cefce9e78b93
+GET http://localhost:3000/users/id/3c112b18-2af2-4a20-8901-dace4220aac0
 
 ###
 
 # Get a user by email
-GET http://localhost:3000/users/email/testddde@shemail.com
+GET http://localhost:3000/users/email/tesstse@shemail.com
 
 ###
