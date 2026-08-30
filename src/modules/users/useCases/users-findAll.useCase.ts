@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { UsersFindResponseDto } from '../dto/users-find-response.dto';
-import { UserRepository } from '../repositories/users.repository';
+import { UsersFindAllRepository } from '../repositories/users-findAll.repository';
 @Injectable()
 export class UsersFindAllUseCase {
-  constructor(private readonly userRepository: UserRepository) {}
+  constructor(private readonly usersFindAllRepository: UsersFindAllRepository) {}
 
   async execute(): Promise<UsersFindResponseDto[]> {
-    return this.userRepository.findAll();
+    return this.usersFindAllRepository.execute();
   }
 }

@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { UserRole } from 'generated/prisma/enums';
-import { User } from 'generated/prisma/client';
 import * as bcrypt from 'bcrypt';
 import { CreateUserResponseDto } from '../dto/create-user-response.dto';
 import { UsersFindResponseDto } from '../dto/users-find-response.dto';
@@ -31,16 +30,6 @@ export class UserRepository {
 
     return user;
   }
-
-  async findAll(): Promise<UsersFindResponseDto[]> {
-    const response = await this.prisma.user.findMany({
-      include: {
-        student: true,
-      },
-    });
-    return response;
-  }
-
   async findById(id: string): Promise<UsersFindResponseDto | null> {
     const response = await this.prisma.user.findUnique({
       where: {

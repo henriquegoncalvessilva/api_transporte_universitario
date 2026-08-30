@@ -7,7 +7,6 @@ export class UsersFindByEmailUseCase {
 
   async execute(email: string): Promise<UsersFindResponseDto> {
     const response = await this.userRepository.findByEmail(email);
-
     if (!response) {
       throw new NotFoundException(`User with email ${email} not found`);
     }
