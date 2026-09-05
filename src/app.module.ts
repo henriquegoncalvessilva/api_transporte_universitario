@@ -5,13 +5,17 @@ import { UsersModule } from './modules/users/users.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './modules/auth/auth.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
+import { CqrsModule } from '@nestjs/cqrs';
 
 @Module({
   imports: [
+    CqrsModule,
     UsersModule,
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    NotificationsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
