@@ -1,0 +1,14 @@
+PATCH http://localhost:3000/students/3171c948-002c-4bb2-b416-26b637fd8e1a/status
+Content-Type: application/json
+
+{
+  "status": "REJECTED"
+}
+
+###
+GET http://localhost:3000/notifications?userId=3c112b18-2af2-4a20-8901-dace4220aac0
+Content-Type: application/json
+
+###
+GET http://localhost:3000/notifications/abb915c2-6e7d-4eb1-9f70-b11bd2950307/read
+Content-Type: application/json
